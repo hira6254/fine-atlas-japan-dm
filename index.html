@@ -63,6 +63,17 @@
   </header>
 
   <main class="main-wrap">
+    <!-- Top Workspace Switcher (Instagram DM Compass <-> President Visit Report Board) -->
+    <nav style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:10px;background:#ffffff;border:2px solid #cbd5e1;border-radius:14px;box-shadow:0 2px 8px rgba(15,23,42,0.05);" aria-label="表示モード切替">
+      <button type="button" id="dm-tab-btn-main" onclick="document.getElementById('dm-workspace-main').hidden=false;document.getElementById('dm-workspace-visits').hidden=true;this.style.background='#1e3a8a';this.style.color='#fff';document.getElementById('dm-tab-btn-visits').style.background='#f1f5f9';document.getElementById('dm-tab-btn-visits').style.color='#0f172a';" style="flex:1;min-width:240px;padding:12px 16px;border-radius:10px;border:2px solid #1e3a8a;background:#1e3a8a;color:#ffffff;font-weight:900;font-size:15px;cursor:pointer;">
+        ✉️ ① 全国47都道府県 寿司＆海鮮居酒屋 Instagram DM営業コンパス
+      </button>
+      <button type="button" id="dm-tab-btn-visits" onclick="document.getElementById('dm-workspace-main').hidden=true;document.getElementById('dm-workspace-visits').hidden=false;this.style.background='#0f172a';this.style.color='#fff';document.getElementById('dm-tab-btn-main').style.background='#f1f5f9';document.getElementById('dm-tab-btn-main').style.color='#0f172a';" style="flex:1;min-width:240px;padding:12px 16px;border-radius:10px;border:2px solid #38bdf8;background:#f1f5f9;color:#0f172a;font-weight:900;font-size:15px;cursor:pointer;">
+        👑 ② 訪問商談・結果管理（社長ボード・サイボウズ日報自動転記）
+      </button>
+    </nav>
+
+    <div id="dm-workspace-main">
     <!-- 3-Step Simple Guide -->
     <section class="how-to-banner" aria-label="かんたん3ステップ操作ガイド">
       <h2 class="how-to-title">💡 かんたん3ステップ操作ガイド（大将・料理長からの返信率を高めるコツ）</h2>
@@ -181,11 +192,18 @@
 
     <div id="stores-container" class="stores-list"></div>
     <div id="load-more-wrap" class="load-more-wrap"></div>
+    </div>
+
+    <div id="dm-workspace-visits" hidden>
+      <div class="js-fine-visit-board-container"></div>
+    </div>
   </main>
 
   <div id="toast" class="toast-banner" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="visit_reports_data.js"></script>
+  <script src="visit_reports_widget.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
